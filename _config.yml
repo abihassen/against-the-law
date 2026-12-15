@@ -1,0 +1,27 @@
+title: Against the LAW
+description: The only lawyer-hosted podcast you need.
+summary: Two lawyers talking about the law and other stuff.
+author: Against the LAW
+owner_name: Against the LAW
+owner_email: atl@abihassen.com
+url: https://atl.abihassen.com
+baseurl: ""
+language: en
+copyright: Copyright 2018 Against the LAW. All rights reserved.
+
+collections:
+  episodes:
+    output: true
+    permalink: /e/:slug/
+
+defaults:
+  - scope:
+      path: ""
+      type: episodes
+    values:
+      layout: episode
+
+exclude:
+  - backup
+  - tools
+  - README.md

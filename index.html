@@ -1,0 +1,7 @@
+---
+layout: default
+---
+{%- assign episodes = site.episodes | sort: "date" | reverse %}
+{%- for ep in episodes %}
+{% include episode.html ep=ep link=true %}
+{%- endfor %}

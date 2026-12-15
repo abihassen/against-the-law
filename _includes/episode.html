@@ -1,0 +1,15 @@
+{%- assign ep = include.ep -%}
+{%- assign secs = ep.duration | plus: 0 -%}
+{%- assign mins = secs | divided_by: 60 -%}
+<article class="episode">
+  <h2>{% if include.link %}<a href="{{ ep.url | relative_url }}">{{ ep.title | escape }}</a>{% else %}{{ ep.title | escape }}{% endif %}</h2>
+  <div class="meta">{{ ep.date | date: "%B %-d, %Y" }}{% if secs > 0 %} · {{ mins }} min{% endif %}</div>
+  {%- if include.full and ep.image %}
+  <img class="ep-art" src="{{ '/art/' | append: ep.image | relative_url }}" alt="">
+  {%- endif %}
+  <audio controls preload="none" src="{{ '/audio/' | append: ep.audio | relative_url }}"></audio>
+  {%- if include.full %}
+  <div class="notes">{% if ep.notes_html %}{{ ep.notes }}{% else %}{{ ep.notes | escape | newline_to_br }}{% endif %}</div>
+  <p><a href="{{ '/audio/' | append: ep.audio | relative_url }}" download>Download MP3</a></p>
+  {%- endif %}
+</article>

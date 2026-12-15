@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" href="{{ '/art/cover-3000.jpg' | relative_url }}">
+  <style>
+    body { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; font: 17px/1.55 Georgia, "Times New Roman", serif; color: #1d1d1d; background: #fdfcf9; }
+    a { color: #8a1c1c; }
+    header.site { display: flex; gap: 1rem; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    header.site img { width: 88px; height: 88px; border-radius: 6px; }
+    header.site h1 { margin: 0; font-size: 1.8rem; }
+    header.site h1 a { color: inherit; text-decoration: none; }
+    header.site p { margin: .2rem 0 0; color: #555; }
+    .episode { margin: 0 0 2.25rem; }
+    .episode h2 { font-size: 1.25rem; margin: 0 0 .2rem; }
+    .meta { color: #666; font-size: .9rem; margin-bottom: .5rem; }
+    audio { width: 100%; margin: .4rem 0; }
+    .notes { overflow-wrap: anywhere; }
+    .ep-art { max-width: 220px; border-radius: 4px; }
+    footer { border-top: 1px solid #ddd; margin-top: 3rem; padding-top: 1rem; color: #666; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <a href="{{ '/' | relative_url }}"><img src="{{ '/art/cover-3000.jpg' | relative_url }}" alt="{{ site.title }} logo"></a>
+    <div>
+      <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+      <p>{{ site.description }}</p>
+    </div>
+  </header>
+  <main>
+{{ content }}
+  </main>
+  <footer>
+    <a href="{{ '/feed.xml' | relative_url }}">Podcast feed (RSS)</a> · <a href="mailto:{{ site.owner_email }}">{{ site.owner_email }}</a>
+  </footer>
+</body>
+</html>

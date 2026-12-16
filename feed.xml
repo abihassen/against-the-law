@@ -43,7 +43,7 @@ permalink: /feed.xml
       <pubDate>{{ ep.pub_date }}</pubDate>
       <description><![CDATA[{{ ep.notes }}]]></description>
       <content:encoded><![CDATA[{{ ep.notes }}]]></content:encoded>
-      <enclosure url="{{ site.url }}/audio/{{ ep.audio }}" length="{{ ep.length }}" type="{{ ep.type }}"/>
+      <enclosure url="https://audio-atl.abihassen.com/{{ ep.audio }}" length="{{ ep.length }}" type="{{ ep.type }}"/>
       <itunes:duration>{{ ep.duration }}</itunes:duration>
       <itunes:author>{{ site.author | xml_escape }}</itunes:author>
       <itunes:explicit>false</itunes:explicit>
